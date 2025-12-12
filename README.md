@@ -28,94 +28,57 @@ API REST em Python para um sistema CRM simples com autenticação OAuth2, banco 
 
 ## Pré-requisitos
 
-- Docker e Docker Compose (recomendado)
-- OU PostgreSQL 12+ e Python 3.8+
+- PostgreSQL 12+ rodando localmente ou em Docker
+- Python 3.8+
 
-## Instalação com Docker (Recomendado)
+## Instalação Local
 
-### 1. Clone/Prepare o projeto
-
-```bash
-cd /home/andre/workspace/developer/Python/CRM
-```
-
-### 2. Iniciar com Docker Compose
-
-```bash
-docker-compose up -d
-```
-
-Isso irá:
-- Criar e iniciar o container PostgreSQL
-- Criar o container da API
-- Criar as tabelas automaticamente
-- Popular o banco com usuários de teste
-
-A API estará disponível em: **http://localhost:8000**
-
-### 3. Parar a aplicação
-
-```bash
-docker-compose down
-```
-
-## Instalação Local (Sem Docker)
-
-### 1. Instalar PostgreSQL
-
-**Linux (Debian/Ubuntu):**
-```bash
-sudo apt-get update
-sudo apt-get install postgresql postgresql-contrib
-sudo service postgresql start
-```
-
-**macOS:**
-```bash
-brew install postgresql
-brew services start postgresql
-```
-
-**Windows:**
-Baixe o instalador em [postgresql.org](https://www.postgresql.org/download/)
-
-### 2. Clonar e configurar o projeto
+### 1. Clonar e configurar o projeto
 
 ```bash
 cd /home/andre/workspace/developer/Python/CRM
 ```
 
-### 3. Criar banco de dados
-
-```bash
-bash setup_db.sh
-```
-
-### 4. Criar ambiente virtual e instalar dependências
+### 2. Criar ambiente virtual e instalar dependências
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate  # No Windows: venv\Scripts\activate
+cd backend
 pip install -r requirements.txt
 ```
 
-### 5. Criar as tabelas
+### 3. Configurar variáveis de ambiente
+
+Copie o arquivo `.env.example` para `.env` e ajuste as credenciais:
+
+```bash
+cp .env.example .env
+```
+
+Edite o `backend/.env` com suas credenciais PostgreSQL.
+
+### 4. Criar as tabelas
+
+Dentro da pasta backend:
 
 ```bash
 python3 init_db.py
 ```
 
-### 6. Popular banco de dados com dados de teste
+### 5. Popular banco de dados com dados de teste
 
 ```bash
 python3 seed_data.py
 ```
 
-### 7. Executar a aplicação
+### 6. Executar a aplicação
 
 ```bash
-python3 main.py
+python3 run.py
 ```
+
+A API estará em **http://localhost:8000** 🚀
 
 ## Acessar a API
 
@@ -186,26 +149,28 @@ curl -X POST "http://localhost:8000/vendas/" \
 
 ```
 CRM/
-├── main.py                 # Aplicação principal
-├── config.py              # Configurações
-├── database.py            # Configuração do banco de dados
-├── models.py              # Modelos do banco de dados
-├── schemas.py             # Schemas Pydantic
-├── auth.py                # Lógica de autenticação e JWT
-├── routes/
-│   ├── auth.py           # Rotas de autenticação
-│   ├── clientes.py       # Rotas de clientes
-│   ├── vendas.py         # Rotas de vendas
-│   └── usuarios.py       # Rotas de usuários
-├── init_db.py            # Script para criar tabelas
-├── seed_data.py          # Script para popular dados de teste
-├── requirements.txt      # Dependências Python
-├── setup_db.sh           # Script para criar banco (local)
-├── docker-compose.yml    # Docker Compose config
-├── Dockerfile            # Docker image config
-├── .env.example          # Exemplo de variáveis de ambiente
-├── .gitignore            # Git ignore
-└── README.md             # Este arquivo
+├── backend/                 # Backend - API Python FastAPI
+│   ├── main.py              # Aplicação principal
+│   ├── config.py            # Configurações
+│   ├── database.py          # Configuração do banco de dados
+│   ├── models.py            # Modelos do banco de dados
+│   ├── schemas.py           # Schemas Pydantic
+│   ├── auth.py              # Lógica de autenticação e JWT
+│   ├── init_db.py           # Script para criar tabelas
+│   ├── seed_data.py         # Script para popular dados de teste
+│   ├── run.py               # Script para rodar a API
+│   ├── requirements.txt     # Dependências Python
+│   ├── .env                 # Variáveis de ambiente (não commitar)
+│   ├── .env.example         # Exemplo de variáveis de ambiente
+│   └── routes/
+│       ├── auth.py          # Rotas de autenticação
+│       ├── clientes.py      # Rotas de clientes
+│       ├── vendas.py        # Rotas de vendas
+│       └── usuarios.py      # Rotas de usuários
+├── frontend/                # Frontend (será criado)
+├── .gitignore               # Git ignore
+├── README.md                # Este arquivo
+└── venv/                    # Ambiente virtual Python
 ```
 
 ## Credenciais Padrão
