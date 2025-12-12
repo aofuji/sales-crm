@@ -1,4 +1,4 @@
-# CRM API - Sistema de CRM com Autenticação OAuth2
+# Sales CRM - Sistema de Gestão de Vendas com CRM
 
 API REST em Python para um sistema CRM simples com autenticação OAuth2, banco de dados PostgreSQL e sistema de roles.
 
@@ -33,10 +33,11 @@ API REST em Python para um sistema CRM simples com autenticação OAuth2, banco 
 
 ## Instalação Local
 
-### 1. Clonar e configurar o projeto
+### 1. Clonar o repositório
 
 ```bash
-cd /home/andre/workspace/developer/Python/CRM
+git clone https://github.com/aofuji/sales-crm.git
+cd sales-crm
 ```
 
 ### 2. Criar ambiente virtual e instalar dependências
@@ -63,6 +64,7 @@ Edite o `backend/.env` com suas credenciais PostgreSQL.
 Dentro da pasta backend:
 
 ```bash
+cd backend
 python3 init_db.py
 ```
 
@@ -148,7 +150,7 @@ curl -X POST "http://localhost:8000/vendas/" \
 ## Estrutura do Projeto
 
 ```
-CRM/
+sales-crm/
 ├── backend/                 # Backend - API Python FastAPI
 │   ├── main.py              # Aplicação principal
 │   ├── config.py            # Configurações
